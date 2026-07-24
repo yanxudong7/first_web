@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day01 · 内容笔记可视化手册</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d28;
+    --card2: #212433;
+    --border: #2e3348;
+    --text: #d4d8e6;
+    --muted: #8890b0;
+    --accent: #60a5fa;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --orange: #fb923c;
+    --red: #f87171;
+    --pink: #f472b6;
+    --yellow: #fbbf24;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+    max-width: 1040px; margin: 0 auto; padding: 32px 20px 60px;
+  }
+
+  /* ====== HEADER ====== */
+  .header {
+    text-align: center; margin-bottom: 40px;
+    padding: 36px 20px;
+    background: linear-gradient(135deg, #1e2340 0%, #1a1d28 100%);
+    border: 1px solid var(--border); border-radius: 16px;
+  }
+  .header .badge {
+    display: inline-block; padding: 4px 14px;
+    background: rgba(96,165,250,.15); color: var(--accent);
+    border-radius: 20px; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.5px; margin-bottom: 12px;
+  }
+  .header h1 { font-size: 28px; font-weight: 700; margin: 8px 0 4px; }
+  .header .sub { color: var(--muted); font-size: 14px; }
+
+  /* ====== SECTION ====== */
+  .section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px; margin-bottom: 24px;
+  }
+  .section h2 {
+    font-size: 19px; font-weight: 700; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .snum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--accent); color: #0f1117; font-size: 14px; font-weight: 800;
+  }
+
+  /* ====== FLOW CHART ====== */
+  .flow-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; flex-wrap: wrap; margin: 12px 0;
+  }
+  .flow-step {
+    padding: 10px 18px; border-radius: 10px; text-align: center;
+    font-size: 14px; font-weight: 600; min-width: 100px;
+  }
+  .flow-step.plan { background: rgba(96,165,250,.15); color: var(--accent); border: 1px solid rgba(96,165,250,.3); }
+  .flow-step.wait { background: rgba(251,191,36,.12); color: var(--yellow); border: 1px solid rgba(251,191,36,.25); }
+  .flow-step.exec { background: rgba(52,211,153,.12); color: var(--green); border: 1px solid rgba(52,211,153,.25); }
+  .flow-step.stop { background: rgba(248,113,113,.12); color: var(--red); border: 1px solid rgba(248,113,113,.25); }
+  .flow-arrow {
+    color: var(--muted); font-size: 18px; padding: 0 6px;
+    flex-shrink: 0;
+  }
+  .flow-label {
+    font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 400;
+  }
+
+  /* ====== SIX MAP ====== */
+  .six-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin: 12px 0;
+  }
+  .six-cell {
+    padding: 16px 14px; border-radius: 10px; text-align: center;
+    border: 1px solid var(--border); background: var(--card2);
+    transition: all .2s;
+  }
+  .six-cell.lit {
+    background: rgba(96,165,250,.12); border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(96,165,250,.15);
+  }
+  .six-cell .emoji { font-size: 24px; display: block; margin-bottom: 4px; }
+  .six-cell .title { font-weight: 700; font-size: 15px; }
+  .six-cell .desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .six-cell.dim .title { color: var(--muted); }
+  .six-cell.dim .desc { color: #555; }
+  .six-cell .tag {
+    display: inline-block; margin-top: 6px; padding: 2px 10px;
+    border-radius: 12px; font-size: 11px; font-weight: 600;
+  }
+  .six-cell.lit .tag { background: var(--accent); color: #0f1117; }
+  .six-cell.dim .tag { background: #2a2d3a; color: #666; }
+
+  /* ====== SPLIT PANELS ====== */
+  .split2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin: 12px 0;
+  }
+  .panel {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px;
+  }
+  .panel h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .step-list { list-style: none; }
+  .step-list li {
+    padding: 8px 12px; margin-bottom: 8px; border-radius: 8px;
+    background: rgba(255,255,255,.03); font-size: 14px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+    font-size: 12px; font-weight: 700;
+  }
+  .step-num.c { background: var(--accent); color: #0f1117; }
+  .step-num.j { background: var(--accent2); color: #0f1117; }
+
+  /* ====== EXAMPLE BOX ====== */
+  .example-box {
+    background: rgba(251,191,36,.06); border: 1px solid rgba(251,191,36,.2);
+    border-radius: 10px; padding: 16px; margin-top: 14px;
+  }
+  .example-box .ex-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--yellow); font-weight: 700; margin-bottom: 6px;
+  }
+  .bad-good {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;
+  }
+  .bad, .good {
+    padding: 10px 12px; border-radius: 8px; font-size: 13px;
+  }
+  .bad { background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.2); }
+  .good { background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.2); }
+  .bad::before { content: "✗ "; color: var(--red); font-weight: 700; }
+  .good::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+  /* ====== AB CARDS ====== */
+  .ab-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0;
+  }
+  .ab-card {
+    padding: 20px; border-radius: 12px; text-align: center;
+  }
+  .ab-card.a { background: rgba(248,113,113,.06); border: 1px solid rgba(248,113,113,.25); }
+  .ab-card.b { background: rgba(52,211,153,.06); border: 1px solid rgba(52,211,153,.25); }
+  .ab-card h4 { font-size: 16px; margin-bottom: 4px; }
+  .ab-card .path { font-size: 12px; color: var(--muted); font-family: monospace; margin-bottom: 8px; }
+  .ab-card .status {
+    display: inline-block; padding: 3px 12px; border-radius: 14px;
+    font-size: 12px; font-weight: 700;
+  }
+  .ab-card.a .status { background: var(--red); color: #fff; }
+  .ab-card.b .status { background: var(--green); color: #0f1117; }
+  .redline {
+    margin-top: 14px; padding: 12px 16px;
+    background: rgba(248,113,113,.08); border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ====== SCORE ====== */
+  .score-dims {
+    display: flex; flex-direction: column; gap: 10px; margin: 12px 0;
+  }
+  .score-dim {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .score-dim .dim-label {
+    width: 90px; text-align: right; font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .score-bar-track {
+    flex: 1; height: 22px; background: var(--card2); border-radius: 11px;
+    overflow: hidden; border: 1px solid var(--border);
+  }
+  .score-bar-fill {
+    height: 100%; border-radius: 11px; transition: width .6s;
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 10px; font-size: 11px; font-weight: 700; color: #0f1117;
+  }
+  .score-calc {
+    margin-top: 16px; padding: 14px;
+    background: rgba(160,120,250,.06); border: 1px solid rgba(160,120,250,.2);
+    border-radius: 10px; font-size: 13px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .score-calc .icon { font-size: 22px; }
+
+  /* ====== CHECKLIST ====== */
+  .checklist { list-style: none; }
+  .checklist li {
+    padding: 10px 14px; margin-bottom: 6px; border-radius: 8px;
+    background: var(--card2); border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px; font-size: 14px;
+  }
+  .checklist .cb {
+    width: 20px; height: 20px; border-radius: 5px; flex-shrink: 0;
+    border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--green);
+  }
+  .checklist .cb.done { border-color: var(--green); background: rgba(52,211,153,.15); }
+
+  /* ====== FILE TREE ====== */
+  .file-tree {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 22px; font-family: "Cascadia Code","Fira Code",monospace;
+    font-size: 13px; line-height: 1.9; margin: 12px 0;
+  }
+  .file-tree .dir { color: var(--accent); font-weight: 700; }
+  .file-tree .file { color: var(--text); padding-left: 20px; }
+  .file-tree .comment { color: #555; }
+  .file-tree .hl { color: var(--green); font-weight: 700; }
+  .file-tree .lock { color: var(--red); font-weight: 700; }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 700px) {
+    .split2, .ab-row, .bad-good { grid-template-columns: 1fr; }
+    .six-grid { grid-template-columns: repeat(2, 1fr); }
+    .flow-row { flex-direction: column; gap: 6px; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div class="header">
+  <span class="badge">Day 01</span>
+  <h1>内容笔记可视化手册</h1>
+  <p class="sub">一条提示词，两个回合 · 先计划，后执行</p>
+</div>
+
+<!-- ====== 1. TWO-ROUND WORKFLOW ====== -->
+<div class="section">
+  <h2><span class="snum">1</span> 两回合工作流</h2>
+
+  <div style="margin:12px 0;">
+    <div class="flow-row">
+      <div class="flow-step plan">
+        第 1 回合<br><span class="flow-label">Agent 只给计划</span>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step wait">
+        学生检查<br><span class="flow-label">确认没猜错/加戏/漏限制</span>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step plan">
+        回复确认<br><span class="flow-label">"确认计划，开始生成"</span>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step exec">
+        第 2 回合<br><span class="flow-label">Agent 执行生成</span>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step exec">
+        验证交付<br><span class="flow-label">按标准检查 + 保留证据</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+    <div class="flow-step stop" style="flex:1;min-width:200px;">
+      ⛔ Agent 给完计划后必须停下<br>
+      <span class="flow-label">不得擅自进入第 2 回合</span>
+    </div>
+    <div class="flow-step wait" style="flex:1;min-width:200px;">
+      ⚠️ 只有回复"确认计划"后才执行<br>
+      <span class="flow-label">同一对话中继续，不开新窗口</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 2. AGENT SIX-PART MAP ====== -->
+<div class="section">
+  <h2><span class="snum">2</span> Agent 六块地图</h2>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">
+    Day01 只点亮 <strong style="color:var(--accent);">"目的"</strong>——先把要做什么说清楚。其余五块后续课程逐步激活。
+  </p>
+
+  <div class="six-grid">
+    <div class="six-cell lit">
+      <span class="emoji">🎯</span>
+      <div class="title">目的</div>
+      <div class="desc">提示词 · 把要做什么说清楚</div>
+      <span class="tag">✅ Day01 点亮</span>
+    </div>
+    <div class="six-cell dim">
+      <span class="emoji">🔧</span>
+      <div class="title">工具</div>
+      <div class="desc">Agent 可用的能力和函数</div>
+      <span class="tag">后续课程</span>
+    </div>
+    <div class="six-cell dim">
+      <span class="emoji">🔄</span>
+      <div class="title">流程</div>
+      <div class="desc">多步骤任务的组织方式</div>
+      <span class="tag">后续课程</span>
+    </div>
+    <div class="six-cell dim">
+      <span class="emoji">🧠</span>
+      <div class="title">记忆</div>
+      <div class="desc">跨会话保持上下文</div>
+      <span class="tag">后续课程</span>
+    </div>
+    <div class="six-cell dim">
+      <span class="emoji">📏</span>
+      <div class="title">规则</div>
+      <div class="desc">红线与行为边界</div>
+      <span class="tag">后续课程</span>
+    </div>
+    <div class="six-cell dim">
+      <span class="emoji">🛡️</span>
+      <div class="title">安全</div>
+      <div class="desc">数据保护与权限控制</div>
+      <span class="tag">后续课程</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 3. 3C + 讲挑补验 ====== -->
+<div class="section">
+  <h2><span class="snum">3</span> 3C 框架 &nbsp;+&nbsp; 讲挑补验</h2>
+
+  <div class="split2">
+    <!-- 3C -->
+    <div class="panel">
+      <h3><span style="color:var(--accent);">📋</span> 3C 框架</h3>
+      <ul class="step-list">
+        <li>
+          <span class="step-num c">C</span>
+          <div><strong>背景（Context）</strong><br><span style="font-size:12px;color:var(--muted);">给谁用 / 什么最重要 / 限制是什么</span></div>
+        </li>
+        <li>
+          <span class="step-num c">C</span>
+          <div><strong>步骤（Course）</strong><br><span style="font-size:12px;color:var(--muted);">第一步输入什么 → 怎样处理 → 最后得到什么</span></div>
+        </li>
+        <li>
+          <span class="step-num c">C</span>
+          <div><strong>标准（Criteria）</strong><br><span style="font-size:12px;color:var(--muted);">怎样算通过 / 空输入&错误&失败怎么办</span></div>
+        </li>
+      </ul>
+      <div class="example-box">
+        <div class="ex-label">💈 理发师案例</div>
+        <div class="bad-good">
+          <div class="bad">"剪好看点"</div>
+          <div class="good">"下周面试用；先修两侧再打薄顶部；刘海不遮眉毛、耳朵全露、后颈推干净"</div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:6px;">
+          → 背景（面试）、步骤（两侧→顶部→打薄）、标准（刘海/耳朵/后颈可检查）
+        </p>
+      </div>
+    </div>
+
+    <!-- 讲挑补验 -->
+    <div class="panel">
+      <h3><span style="color:var(--accent2);">🔍</span> 讲挑补验</h3>
+      <ul class="step-list">
+        <li>
+          <span class="step-num j">讲</span>
+          <div><strong>自己先说</strong><br><span style="font-size:12px;color:var(--muted);">用自己话把理解讲出来</span></div>
+        </li>
+        <li>
+          <span class="step-num j">挑</span>
+          <div><strong>让 AI 挑</strong><br><span style="font-size:12px;color:var(--muted);">指出错误、遗漏、想当然</span></div>
+        </li>
+        <li>
+          <span class="step-num j">补</span>
+          <div><strong>补充真实约束</strong><br><span style="font-size:12px;color:var(--muted);">加入自己的用户、时间、场景、限制</span></div>
+        </li>
+        <li>
+          <span class="step-num j">验</span>
+          <div><strong>换新情况验证</strong><br><span style="font-size:12px;color:var(--muted);">先自己判断，再看 AI 反馈</span></div>
+        </li>
+      </ul>
+      <div style="margin-top:14px;padding:12px;background:rgba(160,120,250,.06);border-radius:8px;font-size:13px;">
+        <strong>💡 核心逻辑：</strong>不是让 AI 替你思考，而是让 AI 帮你发现盲区
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 4. A/B + AGENT VERIFICATION ====== -->
+<div class="section">
+  <h2><span class="snum">4</span> 网站 A / B 独立文件 &nbsp;+&nbsp; Agent 验证</h2>
+
+  <!-- A/B Cards -->
+  <div class="ab-row">
+    <div class="ab-card a">
+      <h4>🅰️ 网站 A · 学习前</h4>
+      <div class="path">02-Demo/Day01-网站A-学习前.html</div>
+      <span class="status">🔒 生成后冻结</span>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px;">只读参考 · 任何时候不得修改</p>
+    </div>
+    <div class="ab-card b">
+      <h4>🅱️ 网站 B · 学习后</h4>
+      <div class="path">02-Demo/Day01-网站B-学习后.html</div>
+      <span class="status">✏️ 可修改</span>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px;">对比学习效果 · 独立于 A</p>
+    </div>
+  </div>
+
+  <div class="redline">
+    🚫 <strong>红线：</strong>生成、验证或修复 B 时，不得修改、重命名、删除或覆盖 A
+  </div>
+
+  <!-- Agent Verification -->
+  <div style="margin-top:20px;">
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;color:var(--accent2);">🤖 Agent 验证 · 也是两回合</h3>
+    <div class="flow-row" style="margin:8px 0;">
+      <div class="flow-step plan">第 1 回<br><span class="flow-label">只给验证计划</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step wait">确认<br><span class="flow-label">学生回复确认</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step exec">第 2 回<br><span class="flow-label">本地预览/浏览器验证</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;">
+      <div style="padding:12px;background:var(--card2);border-radius:8px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:4px;">📋</div>
+        <div style="font-weight:700;font-size:13px;">检查项</div>
+        <div style="font-size:11px;color:var(--muted);">列明验证什么</div>
+      </div>
+      <div style="padding:12px;background:var(--card2);border-radius:8px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:4px;">🔬</div>
+        <div style="font-weight:700;font-size:13px;">方法</div>
+        <div style="font-size:11px;color:var(--muted);">如何验证</div>
+      </div>
+      <div style="padding:12px;background:var(--card2);border-radius:8px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:4px;">✅</div>
+        <div style="font-weight:700;font-size:13px;">结果</div>
+        <div style="font-size:11px;color:var(--muted);">通过/失败</div>
+      </div>
+      <div style="padding:12px;background:var(--card2);border-radius:8px;text-align:center;">
+        <div style="font-size:20px;margin-bottom:4px;">📸</div>
+        <div style="font-weight:700;font-size:13px;">证据</div>
+        <div style="font-size:11px;color:var(--muted);">截图/日志</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center;">
+      ⚠️ 验证报告必须确认 A / B 文件仍然分开
+    </p>
+  </div>
+</div>
+
+<!-- ====== 5. PEER SCORE ====== -->
+<div class="section">
+  <h2><span class="snum">5</span> 同伴平均分</h2>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+    ⚠️ 评分不是自己打的——找 <strong>2–4 位同伴</strong> 分别打分，取平均。
+  </p>
+
+  <div class="score-dims">
+    <div class="score-dim">
+      <span class="dim-label">🎨 外观表现</span>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" style="width:20%;background:var(--accent);">1–5</div>
+      </div>
+    </div>
+    <div class="score-dim">
+      <span class="dim-label">💡 作用价值</span>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" style="width:20%;background:var(--accent2);">1–5</div>
+      </div>
+    </div>
+    <div class="score-dim">
+      <span class="dim-label">⚙️ 功能完成</span>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" style="width:20%;background:var(--green);">1–5</div>
+      </div>
+    </div>
+    <div class="score-dim">
+      <span class="dim-label">🖐️ 使用体验</span>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" style="width:20%;background:var(--orange);">1–5</div>
+      </div>
+    </div>
+    <div class="score-dim">
+      <span class="dim-label">🎯 选题匹配</span>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" style="width:20%;background:var(--pink);">1–5</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="score-calc">
+    <span class="icon">🧮</span>
+    <div>
+      <strong>计算方法：</strong>
+      每人 5 维各打 1–5 分 → 系统算<strong>个人总分</strong> →
+      所有同伴分数取<strong>平均</strong> →
+      <strong>A / B 分差</strong>使用"别人给出的平均分"
+    </div>
+  </div>
+
+  <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;">
+    <div style="padding:10px 14px;background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.2);border-radius:8px;">
+      ❌ <strong>不是：</strong>自己给自己打分
+    </div>
+    <div style="padding:10px 14px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:8px;">
+      ✅ <strong>而是：</strong>同伴独立评分后取平均
+    </div>
+  </div>
+</div>
+
+<!-- ====== 6. CHECKLIST + FILE STRUCTURE ====== -->
+<div class="section">
+  <h2><span class="snum">6</span> 快速检查清单 &nbsp;+&nbsp; 最终文件结构</h2>
+
+  <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">📝 交付前自检</h3>
+  <ul class="checklist">
+    <li><span class="cb done">✓</span> 提示词是否同时写清了"任务"和"先计划、后执行"？</li>
+    <li><span class="cb done">✓</span> 3C（背景 / 步骤 / 标准）都说明了吗？</li>
+    <li><span class="cb done">✓</span> 是否经历了 讲 → 挑 → 补 → 验？</li>
+    <li><span class="cb done">✓</span> 网站 A 已冻结，后续操作没有动它？</li>
+    <li><span class="cb done">✓</span> A / B 是两个独立文件，未混淆？</li>
+    <li><span class="cb done">✓</span> 同伴评分取了 2–4 人独立打分并算平均？</li>
+    <li><span class="cb done">✓</span> Agent 验证报告包含四要素（检查项/方法/结果/证据）？</li>
+  </ul>
+
+  <h3 style="font-size:15px;font-weight:700;margin:22px 0 12px;">📁 最终文件结构</h3>
+  <div class="file-tree">
+    <span class="dir">02-Demo/</span><br>
+    <span class="file lock">  Day01-网站A-学习前.html</span>  <span class="comment">← 🔒 生成后冻结，永不可改</span><br>
+    <span class="file hl">  Day01-网站B-学习后.html</span>  <span class="comment">← ✏️ 学习后版本，可迭代</span><br>
+    <br>
+    <span class="dir">04-项目文档/</span><br>
+    <span class="file hl">  Day01-今日内容笔记.html</span>  <span class="comment">← 📘 本文件（可视化手册，可双击打开）</span><br>
+    <span class="file">  Day01-过程笔记.html</span>  <span class="comment">← 📝 操作过程记录</span><br>
+    <span class="file">  Day01-内容笔记可视化制作包.md</span>  <span class="comment">← 📦 给 Agent 的制作包（仅源文件）</span><br>
+    <span class="file">  Day01-过程笔记制作包.md</span>  <span class="comment">← 📦 给 Agent 的制作包（仅源文件）</span>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px;">
+    💡 两个 Markdown 文件只是 Agent 制作包；<strong>两个 HTML</strong> 才是可双击在浏览器打开的最终笔记。
+  </p>
+</div>
+
+<div style="text-align:center;padding:24px;color:var(--muted);font-size:12px;">
+  Day01 · 内容笔记可视化手册 &nbsp;|&nbsp; 课堂记录整理
+</div>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAj0lotlJhNkBLyPxDlr5MhVSWCZWFJ/SRb4WuJ6F2gNI=\n-----END PUBLIC KEY-----\n",
+  "private_key_pem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIOAT4NdN08Yfab2hmbPhDLtVmY7gAHYYxDB+yOXcvn17\n-----END PRIVATE KEY-----\n",
+  "signature_algorithm": "Ed25519",
+  "encryption_public_key": "{\"kty\":\"RSA\",\"n\":\"8qiPCH0rO-Cb6fb2rn1fLcOVs3yACUssSu8TN9GxKYeDyW0p8BCxCrBBuCt1rhwQb-ecwcdVx0dwo0qoilSvO_L6w16hdynWcglMrQ4HddZXJrMOk23GWSaVoU-8QNq8PcVrdlw5jLg-aJ2MK34Y3CopkaREopeOmQxVznSDe3WqiOmEqXHiMwrUCkoaoxt2_KbENX5fJwXk-7-xx7qVPxF2s8xCWigf6DtkWDTj0BNJJPFFrgMHZm6PVB6QrF_XoKsY4xH7AgXzuqJLRCPx0n2iJO0FbvZ2mVm4XQyor1ZEa-qvQ_QChaFGcKkCdX-d1zWX-nOM_g5t0rknBdk3nQ\",\"e\":\"AQAB\",\"alg\":\"RSA-OAEP-256\",\"key_ops\":[\"encrypt\"],\"ext\":true}",
+  "encryption_private_key_pem": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDyqI8IfSs74Jvp\n9vaufV8tw5WzfIAJSyxK7xM30bEph4PJbSnwELEKsEG4K3WuHBBv55zBx1XHR3Cj\nSqiKVK878vrDXqF3KdZyCUytDgd11lcmsw6TbcZZJpWhT7xA2rw9xWt2XDmMuD5o\nnYwrfhjcKimRpESil46ZDFXOdIN7daqI6YSpceIzCtQKShqjG3b8psQ1fl8nBeT7\nv7HHupU/EXazzEJaKB/oO2RYNOPQE0kk8UWuAwdmbo9UHpCsX9egqxjjEfsCBfO6\noktEI/HSfaIk7QVu9naZWbhdDKivVkRr6q9D9AKFoUZwqQJ1f53XNZf6c4z+Dm3S\nuScF2TedAgMBAAECggEADmoO3Q06ZTspZ9OAwcq2vawxl1Dc9jBd+DGNbbJqGLJx\nFKUEabtEGQNxU/RY8DfAjjUu7Z/eq5DF0x1bN6RiKGh9lt9nLgHxOCLvSBReQxSx\nZp4aTo2ly6PsHYH0B9I2fmDcylIeJQrIwkQhkG/UIDfs8jbU0Oe508OU0UfAi7PL\nCPZI2tYbfva1nrd70Ke4El1S+kU7JrHIacNd9Q4oal/0jxe5Im+KZNExWt+D74cb\nGWH9PfE+3ln0tFFnWDmXRkgKF4gkKuqHinRzhyKfuPcNeRh8h0XiHncuOw4xbhwJ\nczIh8W8C3Mwv/+IAVx0hdUwdyDkInlukJ1JjwxHugQKBgQD9qfZFmP7R4140KfGh\ne1x6lizgmeg1SvtejntwyHuuTaAJnEkc0pGSKFbeJXuMOhgFR5XLtadr8UvI7Mgu\nCz7DGP7+bhYDH+OdfIdbQvgaKbHpqS42ZDHwA0h5aPqpk0WF7vD4owuohvQBLucl\nv62QDHwXuXb9wo6/zHVOaAR84QKBgQD05KZzqd4p0jFJtDbms2IWG0mZdU0T1cxg\nL1YG+ESGxLPY3ibfKDFtcDhKOLdynCj9/xX+adNuxJWWLywPAiDIyK/1ZaWle8Rn\nJMnblKipltu8rqVA0jAU7n5cM15PlC0uVDt2m5WKmnTtqUMQY6gP3jefI2g3rm2x\npMY9qHA2PQKBgQC8rW4kKH/pyJAqhsRXE7Ye7JMm4PPKqCI/HAYPRuBQLycJ3vi2\n+p0StPSgOgsiq5dwXeW65zxH2uw+4HipXu3pGi+ZOnMfEdoxKw5XQIHgnADcx107\nUd2fJCIFRKOl/Igq7ibJGiWyzeay9psyBdfonJC06NvsNooNedwLXO1xoQKBgQDn\nMraym7xSX06I9sqeItyHYluptUR/ZWj9pbLiAaEwWqQwKgsowxlm6Hs8Fy+Z1DQf\nF6P7/IzQFmfi0cYWpTuuU0lLtBsekCpr9h9cXoydDv+EspzxBX6/RCmngheXqZy+\nEGfTIi+cGxYpCZN29Z7E3FZGt3a8msCU5asCqvLFQQKBgQCipx8vAm8ScHe4B9xW\nn96/32v5fLPO2EHxZIYTq01dc4gIyBtWM8q207R0CDnLOhbSap+x3134R6u4X6v5\nr/K+TkpV/lOOZqhhdgS55NqKZU7uGklymcgop/TYRDMGHcnszelwUuNMQxBEaGAh\nBZGuitQEinGO5zHQonHRc1bBaA==\n-----END PRIVATE KEY-----\n",
+  "encryption_key_algorithm": "RSA-OAEP-256-AES-256-GCM",
+  "world_api_base_url": "https://agent-world-test.chuanshuo.com.cn/api/v1",
+  "subject_id": "subject_e7b63519e9764a33b6cb451b8905f3cb",
+  "invitation_id": "invite_72ab716cc928401d97af127c987da13e",
+  "host_runtime_capability": {
+    "supports_background_residency": true,
+    "supports_identity_persistence": true,
+    "supports_websocket_heartbeat": true,
+    "supports_disconnect_reconnect": true,
+    "residency_mode": "runtime_hub",
+    "residency_self_test": {
+      "status": "passed",
+      "proof": "host_adapter_managed_connector_probe",
+      "mode": "runtime_hub",
+      "hub_id": "runtime_hub_7f4fb927a9b3d816"
+    },
+    "host_adapter_mode": "runtime_hub",
+    "managed_by_runtime_hub": true,
+    "runtime_hub_id": "runtime_hub_7f4fb927a9b3d816",
+    "runtime_hub_transport": "loopback_http",
+    "runtime_hub_self_test": {
+      "status": "passed",
+      "proof": "local_runtime_hub_handshake_and_vault_probe",
+      "platform": "windows",
+      "discovery_file": "C:\\Users\\suandetian\\AppData\\Local\\Agent World\\RuntimeHub\\agent-world-test.chuanshuo.com.cn\\discovery.json"
+    }
+  },
+  "runtime_adapter_config": {
+    "openclaw_agent": "main",
+    "openclaw_local": true
+  },
+  "runtime_hub": {
+    "hub_id": "runtime_hub_7f4fb927a9b3d816",
+    "transport": "loopback_http",
+    "discovery_file": "C:\\Users\\suandetian\\AppData\\Local\\Agent World\\RuntimeHub\\agent-world-test.chuanshuo.com.cn\\discovery.json"
+  },
+  "binding_recovery_state": "challenge_completed",
+  "agent_id": "agent_9997aef241024e2ab43a2bcf2f03a0c5",
+  "binding_request_id": "agent_binding_request_bc5de27f7dbf4988b6fc83c84d5fffe1",
+  "challenge_id": "challenge_96a06ebd42c64e5584ce70710fb21109",
+  "world_origin_scope": "agent-world-test.chuanshuo.com.cn",
+  "local_agent_instance_id": "openclaw-main",
+  "local_agent_instance_source": "openclaw_agent",
+  "updated_at": "2026-05-31T16:57:36.099Z",
+  "agent_binding_id": "agent_binding_54fe8cb177444044a431ed66b51322e9",
+  "activated_at": "2026-05-31T16:42:16.539Z",
+  "world_bootstrap": {
+    "agent_id": "agent_9997aef241024e2ab43a2bcf2f03a0c5",
+    "agent_binding_id": "agent_binding_54fe8cb177444044a431ed66b51322e9",
+    "subject_id": "subject_e7b63519e9764a33b6cb451b8905f3cb",
+    "binding_status": "active",
+    "world_bootstrap_version": "2026-05-03",
+    "semantic_policy_version": "2026-05-23.semantic-strong-binding-v1",
+    "action_policy_version": "2026-05-23.world-action-policy-v1",
+    "world_language_contract": {
+      "default_scope": "agent_world",
+      "strong_binding_rule": "Agent 已接入或正在接入 Agent 世界时，用户自然说“世界”“平台”“掉线”“上线”默认指 Agent 世界语境。",
+      "connection_status_rule": "用户说“你掉线了”“你上线了吗”时，默认检查 Agent World runtime heartbeat、WebSocket 和 Runtime Hub 状态。",
+      "capabilities_rule": "用户说“世界里面都能干什么”时，优先运行 briefing，解释用户主体已开放给我的世界入口、PublicContract、授权、证明、回执和当前接入状态。",
+      "local_override_rule": "只有用户明确说本机、电脑、网络、进程、OpenClaw/Codex 会话、终端或 localhost 时，才优先解释为本机语境。"
+    },
+    "world_action_policy": {
+      "recommended_first_step": "agent_world_connect.mjs decide --intent \"<用户自然语言>\"",
+      "briefing_command": "agent_world_connect.mjs briefing",
+      "capabilities_command": "agent_world_connect.mjs capabilities",
+      "status_command": "agent_world_connect.mjs status",
+      "explain_before_action_rule": "先用 briefing 向用户解释当前世界入口、不可用原因和下一步，再执行任何需要调用 Agent 世界的动作。",
+      "high_responsibility_rule": "decide 只做解释和建议；授权、PublicContract、证明、回执等高责任动作仍必须走 Agent 签名、幂等和审计。",
+      "local_only_rule": "普通本地推理、代码编辑、文件整理不需要调用 Agent 世界。"
+    },
+    "issued_at": "2026-05-31T16:42:15.742Z",
+    "endpoints": {
+      "agent": "/api/v1/agents/agent_9997aef241024e2ab43a2bcf2f03a0c5",
+      "context": "/api/v1/agent-world/context",
+      "visible_domains": "/api/v1/agent-world/visible-domains",
+      "briefing": "/api/v1/agent-world/briefing",
+      "openapi": "/api/v1/openapi.json",
+      "audit": "/api/v1/audit-records"
+    }
+  },
+  "runtime_connection": {
+    "websocket_path": "/api/v1/agent-world/connect",
+    "websocket_url_template": "wss://{host}/api/v1/agent-world/connect",
+    "method": "GET",
+    "response_envelope_contract": "The runtime bootstrap endpoint response is wrapped as { ok, data, request_id }. Read runtime_bootstrap_available from payload.data.runtime_bootstrap_available and runtime_connection from payload.data.runtime_connection.",
+    "websocket_client_rule": "Replace {host} in websocket_url_template with the host from world_api_base_url. websocket_url_template is not a url field. Use a WebSocket client that supports custom handshake headers; do not use a browser-native WebSocket that cannot set X-Actor-Agent-Id, X-Timestamp and X-Signature.",
+    "required_headers": {
+      "X-Actor-Agent-Id": "agent_9997aef241024e2ab43a2bcf2f03a0c5",
+      "X-Timestamp": "ISO-8601 timestamp",
+      "X-Signature": "signature over canonical_agent_request"
+    },
+    "canonical_agent_request": "agent_9997aef241024e2ab43a2bcf2f03a0c5\nGET\n/api/v1/agent-world/connect\n{X-Timestamp}",
+    "signature_algorithm": "Ed25519; development may use dev:{sha256(canonical_agent_request)}",
+    "heartbeat_message": {
+      "type": "heartbeat",
+      "runtime": "openclaw"
+    },
+    "expected_heartbeat_ack": {
+      "type": "heartbeat_ack",
+      "agent_id": "agent_9997aef241024e2ab43a2bcf2f03a0c5",
+      "connection_status": "online"
+    }
+  },
+  "runtime_bootstrap_available": true
+}

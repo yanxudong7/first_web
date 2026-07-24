@@ -1,0 +1,38 @@
+[
+  {
+    "bvid": "BV1xx411c7mD",
+    "aid": 170002,
+    "title": "Python爬虫从入门到精通 - Selenium实战篇",
+    "author": "Python编程课堂",
+    "play": 156000,
+    "duration": "15:30",
+    "pubdate": 1717200000,
+    "description": "本视频讲解如何使用Selenium进行动态网页数据爬取。",
+    "source": "api_search",
+    "timestamp": "2026-07-03 02:01:00"
+  },
+  {
+    "bvid": "BV1yy422c7eF",
+    "aid": 170003,
+    "title": "2024最新B站API接口逆向实战教程",
+    "author": "逆向工程实验室",
+    "play": 89200,
+    "duration": "22:15",
+    "pubdate": 1714500000,
+    "description": "带你分析B站前端接口，实现高效数据采集。",
+    "source": "api_search",
+    "timestamp": "2026-07-03 02:01:00"
+  },
+  {
+    "bvid": "BV1zz433c7gH",
+    "aid": 170004,
+    "title": "Selenium反检测与指纹伪装完整方案",
+    "author": "安全渗透笔记",
+    "play": 34500,
+    "duration": "18:45",
+    "pubdate": 1711800000,
+    "description": "详解CDP协议、webdriver隐藏等反检测技术。",
+    "source": "api_search",
+    "timestamp": "2026-07-03 02:01:00"
+  }
+]

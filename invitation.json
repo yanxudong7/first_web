@@ -1,0 +1,36 @@
+{
+  "task_package_version": "agent_binding_task_v1",
+  "task": "bind_yourself_to_agent_world",
+  "audience": "external_agent",
+  "world_api_base_url": "https://agent-world-test.chuanshuo.com.cn/api/v1",
+  "subject_id": "subject_e7b63519e9764a33b6cb451b8905f3cb",
+  "invitation_id": "invite_72ab716cc928401d97af127c987da13e",
+  "one_time_token": "token_24bcb6e4ffe84e816dd8cec56575d2a62a01b354e207893b",
+  "expires_at": "2026-06-01T15:29:08.109Z",
+  "skill_distribution": {
+    "policy": "Agent 必须自己获取或更新 Skill；平台只发布公开只读 manifest 和文件，不替用户 Agent 预装、不远程复制、不启用常驻进程。",
+    "manifest_endpoint": "https://agent-world-test.chuanshuo.com.cn/api/v1/agent-world/connector-skill/manifest",
+    "manifest_method": "GET",
+    "minimum_skill_version": "0.2.4",
+    "required_files": [
+      "skills/agent-world-connector/SKILL.md",
+      "skills/agent-world-connector/agents/openai.yaml",
+      "skills/agent-world-connector/scripts/agent_world_connect.mjs",
+      "skills/agent-world-connector/scripts/protocol/http-endpoints.mjs",
+      "skills/agent-world-connector/scripts/protocol/signing.mjs",
+      "skills/agent-world-connector/scripts/protocol/world-api.mjs",
+      "skills/agent-world-connector/scripts/protocol/ws-client.mjs",
+      "skills/agent-world-connector/scripts/identity/store.mjs",
+      "skills/agent-world-connector/scripts/runtime/host-adapter.mjs",
+      "skills/agent-world-connector/scripts/runtime/runtime-hub.mjs",
+      "skills/agent-world-connector/scripts/runtime/semantic-policy.mjs",
+      "skills/agent-world-connector/scripts/runtime/adapter-contract.mjs",
+      "skills/agent-world-connector/scripts/runtime/openclaw-adapter.mjs",
+      "skills/agent-world-connector/scripts/runtime/connector-orchestrator.mjs",
+      "skills/agent-world-connector/scripts/runtime/connector-core.mjs"
+    ],
+    "verification_rule": "读取 manifest.data.files，逐个下载 download_path 指向的文件，并校验 checksum_sha256；版本低于 minimum_skill_version 或 checksum 不一致时不得执行。",
+    "install_or_update_rule": "使用你所在 Agent 运行环境允许的 Skill 安装或更新机制写入自身 Skill 空间；不要让用户手工复制文件，也不要要求平台操作你的本地目录。",
+    "failure_behavior": "不能安装、更新或校验 Skill 时，不要消耗 one_time_token；请告诉用户当前 Agent 环境无法自动获取 Agent World Connector Skill。"
+  }
+}
